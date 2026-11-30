@@ -120,7 +120,7 @@ serviceMaps:
             - jsonPath: $.Mdms.auditDetails.createdTime
             - jsonPath: $.Mdms.auditDetails.lastModifiedTime
             - jsonPath: $.Mdms.operation
-            
+
         # ---------------------- SCHEMA DELETE ----------------------
 
     - version: 1.0
@@ -144,8 +144,8 @@ serviceMaps:
           basePath: $
           jsonMaps:
             - jsonPath: $.tenantId
-            - jsonPath: $.code 
-            
+            - jsonPath: $.code
+
         # ---------------------- MDMS DELETE ----------------------
 
     - version: 1.0
@@ -169,98 +169,79 @@ serviceMaps:
           basePath: $
           jsonMaps:
             - jsonPath: $.Mdms.tenantId
-            - jsonPath: $.Mdms.schemaCode   
-            
-            
+            - jsonPath: $.Mdms.schemaCode
+
+
                 # ---------------------- THEME CONFIG CREATE ----------------------
 
     - version: 1.0
-      description: Persists the theme configuration
-      fromTopic: save-theme-config
+      description: Persists a generic configuration
+      fromTopic: save-config
       isTransaction: true
       queryMaps:
-
-        - query: INSERT INTO ug_theme_config (id, tenantid, themetype, themename, status,       config, isactive, workflowid, createdby, createdtime, lastmodifiedby,               lastmodifiedtime)
-            VALUES (?::uuid, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?);
+        - query: INSERT INTO ug_configs (id, tenantid, themetype, configtype, themename, config, isactive, status, workflowid, createdby, createdtime, lastmodifiedby, lastmodifiedtime, environment, businessservice, module, additionaldetails) VALUES (?::uuid, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, COALESCE(?, 'PROD'), ?, ?, ?);
           basePath: $
           jsonMaps:
             - jsonPath: $.id
             - jsonPath: $.tenantId
             - jsonPath: $.themeType
-            - jsonPath: $.themeName
-            - jsonPath: $.status
-            - jsonPath: $.config
-              type: JSON
-              dbType: JSONB
-            - jsonPath: $.isActive
-            - jsonPath: $.createdBy
-            - jsonPath: $.createdTime
-            - jsonPath: $.lastModifiedBy
-            - jsonPath: $.lastModifiedTime
-            
-        - query: INSERT INTO ug_theme_config_audit
-            (id, tenantid, themetype, themename, config, isactive, status, workflowid,
-            createdby, createdtime, lastmodifiedby, lastmodifiedtime, operation)
-            VALUES (?::uuid, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, 'CREATE');
-
-          basePath: $
-
-          jsonMaps:
-            - jsonPath: $.id
-            - jsonPath: $.tenantId
-            - jsonPath: $.themeType
+            - jsonPath: $.configType
             - jsonPath: $.themeName
             - jsonPath: $.config
               type: JSON
               dbType: JSONB
             - jsonPath: $.isActive
             - jsonPath: $.status
+            - jsonPath: $.workflowId
             - jsonPath: $.createdBy
             - jsonPath: $.createdTime
             - jsonPath: $.lastModifiedBy
             - jsonPath: $.lastModifiedTime
+            - jsonPath: $.environment
+            - jsonPath: $.businessService
+            - jsonPath: $.module
+            - jsonPath: $.additionalDetails
+              type: JSON
+              dbType: JSONB
 
+        - query: INSERT INTO ug_configs_audit (id, tenantid, themetype, configtype, themename, config, isactive, status, workflowid, createdby, createdtime, lastmodifiedby, lastmodifiedtime, environment, businessservice, module, additionaldetails, operation) VALUES (gen_random_uuid(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, COALESCE(?, 'PROD'), ?, ?, ?, 'CREATE');
+          basePath: $
+          jsonMaps:
+            - jsonPath: $.tenantId
+            - jsonPath: $.themeType
+            - jsonPath: $.configType
+            - jsonPath: $.themeName
+            - jsonPath: $.config
+              type: JSON
+              dbType: JSONB
+            - jsonPath: $.isActive
+            - jsonPath: $.status
+            - jsonPath: $.workflowId
+            - jsonPath: $.createdBy
+            - jsonPath: $.createdTime
+            - jsonPath: $.lastModifiedBy
+            - jsonPath: $.lastModifiedTime
+            - jsonPath: $.environment
+            - jsonPath: $.businessService
+            - jsonPath: $.module
+            - jsonPath: $.additionalDetails
+              type: JSON
+              dbType: JSONB
 
-  
-            
-               # ---------------------- THEME CONFIG UPDATE ----------------------
+    # ---------------------- GENERIC CONFIG STAGING CREATE ----------------------
 
     - version: 1.0
-      description: Creates pending theme configuration
-      fromTopic: save-theme-config-staging
+      description: Persists a generic configuration draft or pending submission
+      fromTopic: save-config-staging
       isTransaction: true
       queryMaps:
-
-        - query: INSERT INTO ug_theme_config (id, tenantid, themetype, themename, status, config, isactive, workflowid, createdby, createdtime, lastmodifiedby, lastmodifiedtime) VALUES (?::uuid, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+        - query: INSERT INTO ug_configs (id, tenantid, themetype, configtype, themename, config, isactive, status, workflowid, createdby, createdtime, lastmodifiedby, lastmodifiedtime, environment, businessservice, module, additionaldetails) VALUES (?::uuid, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, COALESCE(?, 'PROD'), ?, ?, ?);
           basePath: $
           jsonMaps:
             - jsonPath: $.id
             - jsonPath: $.tenantId
             - jsonPath: $.themeType
-            - jsonPath: $.themeName
-            - jsonPath: $.status
-            - jsonPath: $.config
-              type: JSON
-              dbType: JSONB
-            - jsonPath: $.isActive
-            - jsonPath: $.workflowId
-            - jsonPath: $.createdBy
-            - jsonPath: $.createdTime
-            - jsonPath: $.lastModifiedBy
-            - jsonPath: $.lastModifiedTime
-
-
-        - query: INSERT INTO ug_theme_config_audit
-            (id, tenantid, themetype, themename, config, isactive, status, workflowid,
-             createdby, createdtime, lastmodifiedby, lastmodifiedtime, operation)
-            VALUES (?::uuid, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'UPDATE');
-
-          basePath: $
-
-          jsonMaps:
-            - jsonPath: $.id
-            - jsonPath: $.tenantId
-            - jsonPath: $.themeType
+            - jsonPath: $.configType
             - jsonPath: $.themeName
             - jsonPath: $.config
               type: JSON
@@ -272,47 +253,134 @@ serviceMaps:
             - jsonPath: $.createdTime
             - jsonPath: $.lastModifiedBy
             - jsonPath: $.lastModifiedTime
-            
-            # ---------------------- THEME CONFIG STATUS UPDATE ----------------------
+            - jsonPath: $.environment
+            - jsonPath: $.businessService
+            - jsonPath: $.module
+            - jsonPath: $.additionalDetails
+              type: JSON
+              dbType: JSONB
+
+        - query: INSERT INTO ug_configs_audit (id, tenantid, themetype, configtype, themename, config, isactive, status, workflowid, createdby, createdtime, lastmodifiedby, lastmodifiedtime, environment, businessservice, module, additionaldetails, operation) VALUES (gen_random_uuid(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, COALESCE(?, 'PROD'), ?, ?, ?, 'CREATE');
+          basePath: $
+          jsonMaps:
+            - jsonPath: $.tenantId
+            - jsonPath: $.themeType
+            - jsonPath: $.configType
+            - jsonPath: $.themeName
+            - jsonPath: $.config
+              type: JSON
+              dbType: JSONB
+            - jsonPath: $.isActive
+            - jsonPath: $.status
+            - jsonPath: $.workflowId
+            - jsonPath: $.createdBy
+            - jsonPath: $.createdTime
+            - jsonPath: $.lastModifiedBy
+            - jsonPath: $.lastModifiedTime
+            - jsonPath: $.environment
+            - jsonPath: $.businessService
+            - jsonPath: $.module
+            - jsonPath: $.additionalDetails
+              type: JSON
+              dbType: JSONB
+
+      # ---------------------- GENERIC CONFIG STATUS UPDATE ----------------------
 
     - version: 1.0
-      description: Updates the theme configuration workflow status
-      fromTopic: update-theme-config-status
+      description: Updates generic configuration workflow status
+      fromTopic: update-config-status
       isTransaction: true
       queryMaps:
 
-        # Store workflow status change in audit table
-        - query: INSERT INTO ug_theme_config_audit
-            (id, tenantid, themetype, themename, config, isactive, status, workflowid,
-             createdby, createdtime, lastmodifiedby, lastmodifiedtime, operation)
-            SELECT gen_random_uuid(),
-                   tenantid,
-                   themetype,
-                   themename,
-                   config,
-                   isactive,
-                   ?,
-                   workflowid,
-                   createdby,
-                   createdtime,
-                   lastmodifiedby,
-                   lastmodifiedtime,
-                   'APPROVE'
-            FROM ug_theme_config
-            WHERE id=?::uuid;
-
+        - query: INSERT INTO ug_configs_audit
+            (id, tenantid, themetype, configtype, themename, config, isactive, status, workflowid, createdby, createdtime, lastmodifiedby, lastmodifiedtime, environment, businessservice, module, additionaldetails, operation)
+            SELECT gen_random_uuid(), tenantid, themetype, configtype, themename, config, isactive, ?, workflowid, createdby, createdtime, lastmodifiedby, lastmodifiedtime, environment, businessservice, module, additionaldetails, CASE WHEN ? IN ('APPROVED', 'DEPLOYED') THEN 'APPROVE' ELSE 'REJECT' END FROM ug_configs
+            WHERE id=?::uuid AND status='PENDING';
           basePath: $
-
           jsonMaps:
+            - jsonPath: $.status
             - jsonPath: $.status
             - jsonPath: $.id
 
-
-        - query: UPDATE ug_theme_config SET status = ?, workflowid = ?, lastmodifiedby = ?, lastmodifiedtime = ? WHERE id = ?::uuid;
+        - query: UPDATE ug_configs
+            SET status = ?,
+                isactive = ?,
+                workflowid = ?,
+                lastmodifiedby = ?,
+                lastmodifiedtime = ?
+            WHERE id = ?::uuid
+              AND status = 'PENDING';
           basePath: $
           jsonMaps:
             - jsonPath: $.status
+            - jsonPath: $.isActive
             - jsonPath: $.workflowId
             - jsonPath: $.lastModifiedBy
             - jsonPath: $.lastModifiedTime
             - jsonPath: $.id
+
+    # ---------------------- GENERIC CONFIG DRAFT UPDATE ----------------------
+
+    - version: 1.0
+      description: Updates an existing generic draft or submits it for workflow
+      fromTopic: update-generic-config-draft
+      isTransaction: true
+      queryMaps:
+
+        # Audit the updated draft or published submission.
+        - query: INSERT INTO ug_configs_audit
+            (id, tenantid, themetype, configtype, themename, config, isactive, status, workflowid, createdby, createdtime, lastmodifiedby, lastmodifiedtime, environment, businessservice, module, additionaldetails, operation)
+            SELECT gen_random_uuid(), tenantid, themetype, configtype, themename, config, isactive, status, workflowid, createdby, createdtime, lastmodifiedby, lastmodifiedtime, environment, businessservice, module, additionaldetails, CASE WHEN ? = 'PENDING' THEN 'PUBLISH' ELSE 'DRAFT' END FROM ug_configs
+            WHERE id = ?::uuid
+              AND tenantid = ?
+              AND configtype = ?
+              AND environment = ?
+              AND COALESCE(businessservice, '') = COALESCE(?, '')
+              AND COALESCE(module, '') = COALESCE(?, '')
+              AND status = 'DRAFT';
+          basePath: $
+          jsonMaps:
+            - jsonPath: $.status
+            - jsonPath: $.id
+            - jsonPath: $.tenantId
+            - jsonPath: $.configType
+            - jsonPath: $.environment
+            - jsonPath: $.businessService
+            - jsonPath: $.module
+
+        # Update only the editable fields; preserve the existing configuration scope.
+        - query: UPDATE ug_configs
+            SET themename = ?,
+                config = ?,
+                status = ?,
+                isactive = FALSE,
+                workflowid = ?,
+                lastmodifiedby = ?,
+                lastmodifiedtime = ?,
+                additionaldetails = ?
+            WHERE id = ?::uuid
+              AND tenantid = ?
+              AND configtype = ?
+              AND environment = ?
+              AND COALESCE(businessservice, '') = COALESCE(?, '')
+              AND COALESCE(module, '') = COALESCE(?, '')
+              AND status = 'DRAFT';
+          basePath: $
+          jsonMaps:
+            - jsonPath: $.themeName
+            - jsonPath: $.config
+              type: JSON
+              dbType: JSONB
+            - jsonPath: $.status
+            - jsonPath: $.workflowId
+            - jsonPath: $.lastModifiedBy
+            - jsonPath: $.lastModifiedTime
+            - jsonPath: $.additionalDetails
+              type: JSON
+              dbType: JSONB
+            - jsonPath: $.id
+            - jsonPath: $.tenantId
+            - jsonPath: $.configType
+            - jsonPath: $.environment
+            - jsonPath: $.businessService
+            - jsonPath: $.module
