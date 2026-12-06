@@ -114,7 +114,7 @@
                 "colSpan": 3,
                 "stack": [
                   { "text": "पता / Address:", "bold": true },
-                  { "text": "{{address}}", "margin": [0, 2, 0, 0] }
+                  { "text": "{{houseNo}}, {{addressLine1}}, {{addressLine2}}, {{streetName}}, {{city}} - {{pincode}}", "margin": [0, 2, 0, 0] }
                 ]
               },
               {},
@@ -163,7 +163,7 @@
               { "text": "Caste", "style": "tableHeader" },
               { "text": "Is Divyang (Y/N)", "style": "tableHeader" }
             ],
-            "{{#membersList}}[{\"text\":\"{{name}}\",\"style\":\"tableBody\"},{\"text\":\"{{fatherName}}\",\"style\":\"tableBody\"},{\"text\":\"{{motherName}}\",\"style\":\"tableBody\"},{\"text\":\"{{dob}}\",\"style\":\"tableBody\"},{\"text\":\"{{relationshipWithHead}}\",\"style\":\"tableBody\"},{\"text\":\"{{age}}\",\"style\":\"tableBody\"},{\"text\":\"{{mobileNumber}}\",\"style\":\"tableBody\"},{\"text\":\"{{aadhaarNumber}}\",\"style\":\"tableBody\"},{\"text\":\"{{memberIncome}}\",\"style\":\"tableBody\"},{\"text\":\"{{occupation}}\",\"style\":\"tableBody\"},{\"text\":\"{{caste}}\",\"style\":\"tableBody\"},{\"text\":\"{{#isDivyang}}YES{{/isDivyang}}{{^isDivyang}}NO{{/isDivyang}}\",\"style\":\"tableBody\"}]{{/membersList}}"
+            "{{#membersList}}[{\"text\":\"{{name}}\",\"style\":\"tableBody\"},{\"text\":\"{{#cleanName}}{{{fatherFirstName}}} {{{fatherLastName}}}{{/cleanName}}\",\"style\":\"tableBody\"},{\"text\":\"{{#cleanName}}{{{motherFirstName}}} {{{motherLastName}}}{{/cleanName}}\",\"style\":\"tableBody\"},{\"text\":\"{{dob}}\",\"style\":\"tableBody\"},{\"text\":\"{{relationshipWithHead}}\",\"style\":\"tableBody\"},{\"text\":\"{{#calcAge}}{{{dob}}}{{/calcAge}}\",\"style\":\"tableBody\"},{\"text\":\"{{mobileNumber}}\",\"style\":\"tableBody\"},{\"text\":\"{{aadhaarNumber}}\",\"style\":\"tableBody\"},{\"text\":\"{{memberIncome}}\",\"style\":\"tableBody\"},{\"text\":\"{{occupation}}\",\"style\":\"tableBody\"},{\"text\":\"{{category}}\",\"style\":\"tableBody\"},{\"text\":\"{{#isDivyang}}YES{{/isDivyang}}{{^isDivyang}}NO{{/isDivyang}}\",\"style\":\"tableBody\"}]{{/membersList}}"
           ]
         },
         "layout": {},

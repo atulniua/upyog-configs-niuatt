@@ -28,30 +28,6 @@
                 "value": {
                   "path": "$.tenantId"
                 }
-              },
-              {
-                "variable": "district",
-                "value": {
-                  "path": "$.additionalDetails.district"
-                }
-              },
-              {
-                "variable": "city",
-                "value": {
-                  "path": "$.additionalDetails.city"
-                }
-              },
-              {
-                "variable": "ward",
-                "value": {
-                  "path": "$.additionalDetails.ward"
-                }
-              },
-              {
-                "variable": "address",
-                "value": {
-                  "path": "$.additionalDetails.address"
-                }
               }
             ]
           },
@@ -80,6 +56,10 @@
                     "value": "$.Families[0].familyType"
                   },
                   {
+                    "variable": "category",
+                    "value": "$.Families[0].category"
+                  },
+                  {
                     "variable": "createdDate",
                     "value": "$.Families[0].auditDetails.createdTime",
                     "type": "date",
@@ -87,23 +67,39 @@
                   },
                   {
                     "variable": "district",
-                    "value": "$.Families[0].additionalDetails.district"
+                    "value": "$.Families[0].members[*].pobDetails[?(@.district)].district"
                   },
                   {
                     "variable": "city",
-                    "value": "$.Families[0].additionalDetails.city"
+                    "value": "$.Families[0].addressDetails[0].city"
                   },
                   {
                     "variable": "ward",
-                    "value": "$.Families[0].additionalDetails.ward"
+                    "value": "$.Families[0].addressDetails[0].locality"
                   },
                   {
-                    "variable": "address",
-                    "value": "$.Families[0].additionalDetails.address"
+                    "variable": "houseNo",
+                    "value": "$.Families[0].addressDetails[0].houseNo"
+                  },
+                  {
+                    "variable": "addressLine1",
+                    "value": "$.Families[0].addressDetails[0].addressLine1"
+                  },
+                  {
+                    "variable": "addressLine2",
+                    "value": "$.Families[0].addressDetails[0].addressLine2"
+                  },
+                  {
+                    "variable": "streetName",
+                    "value": "$.Families[0].addressDetails[0].streetName"
+                  },
+                  {
+                    "variable": "pincode",
+                    "value": "$.Families[0].addressDetails[0].pincode"
                   },
                   {
                     "variable": "membersList",
-                    "value": "$.Families[0].members.*",
+                    "value": "$.Families[0].members[?(@.active==true)]",
                     "type": "array",
                     "format": {
                       "type": "string",
@@ -113,12 +109,20 @@
                           "value": "name"
                         },
                         {
-                          "variable": "fatherName",
-                          "value": "citizenDetails.fatherName"
+                          "variable": "fatherFirstName",
+                          "value": "relationDetails[0].firstName"
                         },
                         {
-                          "variable": "motherName",
-                          "value": "citizenDetails.motherName"
+                          "variable": "fatherLastName",
+                          "value": "relationDetails[0].lastName"
+                        },
+                        {
+                          "variable": "motherFirstName",
+                          "value": "relationDetails[1].firstName"
+                        },
+                        {
+                          "variable": "motherLastName",
+                          "value": "relationDetails[1].lastName"
                         },
                         {
                           "variable": "dob",
@@ -144,19 +148,19 @@
                         },
                         {
                           "variable": "memberIncome",
-                          "value": "income.annualIncome"
+                          "value": "incomes[0].annualIncome"
+                        },
+                        {
+                          "variable": "memberIncome2",
+                          "value": "incomes[1].annualIncome"
                         },
                         {
                           "variable": "occupation",
-                          "value": "income.occupation"
-                        },
-                        {
-                          "variable": "caste",
-                          "value": "citizenDetails.caste"
+                          "value": "incomes[0].sourceOfIncome"
                         },
                         {
                           "variable": "isDivyang",
-                          "value": "citizenDetails.isSpeciallyAbled"
+                          "value": "isDivyang"
                         }
                       ]
                     }
@@ -177,7 +181,15 @@
             "derived": [
               {
                 "variable": "familyIncome",
-                "formula": "0 {{#membersList}}+{{memberIncome}}{{/membersList}}"
+                "formula": "0 {{#membersList}}+{{memberIncome}}+{{memberIncome2}}{{/membersList}}"
+              },
+              {
+                "variable": "calcAge",
+                "formula": "function(){return function(t,r){var na=String.fromCharCode(78,65);var v=r(t).trim().split('/');if(v.length!==3)return na;var b=new Date(Number(v[2]),Number(v[1])-1,Number(v[0]));if(isNaN(b.getTime()))return na;var n=new Date();var a=n.getFullYear()-b.getFullYear();var m=n.getMonth()-b.getMonth();if(m<0||(m===0&&n.getDate()<b.getDate()))a=a-1;return a<0?na:String(a)}}"
+              },
+              {
+                "variable": "cleanName",
+                "formula": "function(){return function(t,r){var na=String.fromCharCode(78,65);var p=r(t).trim().split(' ').filter(function(x){return x&&x!==na});return p.length?p.join(' '):na}}"
               }
             ]
           }
