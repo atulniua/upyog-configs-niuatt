@@ -155,8 +155,20 @@
                           "value": "incomes[1].annualIncome"
                         },
                         {
+                          "variable": "memberIncome3",
+                          "value": "incomes[2].annualIncome"
+                        },
+                        {
                           "variable": "occupation",
                           "value": "incomes[0].sourceOfIncome"
+                        },
+                        {
+                          "variable": "occupation2",
+                          "value": "incomes[1].sourceOfIncome"
+                        },
+                        {
+                          "variable": "occupation3",
+                          "value": "incomes[2].sourceOfIncome"
                         },
                         {
                           "variable": "isDivyang",
@@ -181,7 +193,15 @@
             "derived": [
               {
                 "variable": "familyIncome",
-                "formula": "0 {{#membersList}}+{{memberIncome}}+{{memberIncome2}}{{/membersList}}"
+                "formula": "0 {{#membersList}}+{{memberIncome}}+{{memberIncome2}}+{{memberIncome3}}{{/membersList}}"
+              },
+              {
+                "variable": "sumIncomes",
+                "formula": "function(){return function(t,r){var na=String.fromCharCode(78,65);var p=r(t).trim().split(' ').filter(function(x){return x&&x!==na});if(!p.length)return na;var s=0;for(var i=0;i<p.length;i=i+1){var v=Number(p[i]);if(!isNaN(v))s=s+v}return String(s)}}"
+              },
+              {
+                "variable": "joinOcc",
+                "formula": "function(){return function(t,r){var na=String.fromCharCode(78,65);var p=r(t).trim().split(' ').filter(function(x){return x&&x!==na});var u=[];for(var i=0;i<p.length;i=i+1){if(u.indexOf(p[i])===-1)u.push(p[i])}return u.length?u.join(', '):na}}"
               },
               {
                 "variable": "calcAge",
