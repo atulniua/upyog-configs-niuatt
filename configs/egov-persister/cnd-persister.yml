@@ -6,7 +6,7 @@ serviceMaps:
       fromTopic: save-cnd-application-with-profile
       isTransaction: true
       queryMaps:
-        - query: INSERT INTO public.ug_cnd_application_details(application_id, tenant_id, application_number, application_type, vehicle_type, type_of_construction, deposit_centre_details, locality, applicant_detail_id, address_detail_id, applicant_mobile_number, requested_pickup_date, application_status, additional_details, house_area, construction_from_date, construction_to_date, property_type, total_waste_quantity, no_of_trips, vehicle_id, vendor_id, pickup_date, completed_on, created_by, created_time, last_modified_by, last_modified_time, created_by_usertype) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,  ?::DATE, ?, ?, ?,  ?::DATE,  ?::DATE, ?, ?, ?, ?, ?,  ?::DATE, ?::TIMESTAMP, ?, ?, ?, ?, ?);
+        - query: INSERT INTO public.ug_cnd_application_details(application_id, tenant_id, application_number, application_type, vehicle_type, type_of_construction, deposit_centre_details, locality, applicant_detail_id, address_detail_id, applicant_mobile_number, requested_pickup_date, application_status, additional_details, house_area, construction_from_date, construction_to_date, property_type, total_waste_quantity, no_of_trips, vehicle_id, vendor_id, pickup_date, completed_on, created_by, created_time, last_modified_by, last_modified_time, created_by_usertype) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?::DATE, ?, ?, ?,  ?::DATE,  ?::DATE, ?, ?, ?, ?, ?,  ?::DATE, ?::TIMESTAMP, ?, ?, ?, ?, ?);
           basePath: cndApplication
           jsonMaps:
             - jsonPath: $.cndApplication.applicationId
@@ -18,7 +18,7 @@ serviceMaps:
             - jsonPath: $.cndApplication.depositCentreDetails
             - jsonPath: $.cndApplication.locality
             - jsonPath: $.cndApplication.applicantDetailId
-            - jsonPath: $.cndApplication.addressDetailId
+            - jsonPath: $.cndApplication.addressId
             - jsonPath: $.cndApplication.applicantMobileNumber
             - jsonPath: $.cndApplication.requestedPickupDate
             - jsonPath: $.cndApplication.applicationStatus
@@ -86,7 +86,7 @@ serviceMaps:
             - jsonPath: $.cndApplication.auditDetails.lastModifiedBy
             - jsonPath: $.cndApplication.auditDetails.lastModifiedTime    
             
-        - query: INSERT INTO public.ug_cnd_application_details_audit SELECT * FROM public.ug_cnd_application_details WHERE application_id = ?;
+        - query: INSERT INTO public.ug_cnd_application_details_audit (application_id, tenant_id, application_number, application_type, vehicle_type, type_of_construction, deposit_centre_details, locality, applicant_detail_id, address_detail_id, applicant_mobile_number, requested_pickup_date, application_status, additional_details, house_area, construction_from_date, construction_to_date, property_type, total_waste_quantity, no_of_trips, vehicle_id, vendor_id, pickup_date, completed_on, created_by, created_time, last_modified_by, last_modified_time, created_by_usertype) SELECT application_id, tenant_id, application_number, application_type, vehicle_type, type_of_construction, deposit_centre_details, locality, applicant_detail_id, address_detail_id, applicant_mobile_number, requested_pickup_date, application_status, additional_details, house_area, construction_from_date, construction_to_date, property_type, total_waste_quantity, no_of_trips, vehicle_id, vendor_id, pickup_date, completed_on, created_by, created_time, last_modified_by, last_modified_time, created_by_usertype FROM public.ug_cnd_application_details WHERE application_id = ?;
           basePath: cndApplication
           jsonMaps:
             - jsonPath: $.cndApplication.applicationId
@@ -111,7 +111,7 @@ serviceMaps:
       fromTopic: save-cnd-application
       isTransaction: true
       queryMaps:
-        - query: INSERT INTO public.ug_cnd_application_details(application_id, tenant_id, application_number, application_type, vehicle_type, type_of_construction, deposit_centre_details, locality, applicant_detail_id, address_detail_id, applicant_mobile_number, requested_pickup_date, application_status, additional_details, house_area, construction_from_date, construction_to_date, property_type, total_waste_quantity, no_of_trips, vehicle_id, vendor_id, pickup_date, completed_on, created_by, created_time, last_modified_by, last_modified_time, created_by_usertype) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,  ?::DATE, ?, ?, ?,  ?::DATE,  ?::DATE, ?, ?, ?, ?, ?,  ?::DATE, ?::TIMESTAMP, ?, ?, ?, ?, ?);
+        - query: INSERT INTO public.ug_cnd_application_details(application_id, tenant_id, application_number, application_type, vehicle_type, type_of_construction, deposit_centre_details, locality, applicant_detail_id, address_detail_id, applicant_mobile_number, requested_pickup_date, application_status, additional_details, house_area, construction_from_date, construction_to_date, property_type, total_waste_quantity, no_of_trips, vehicle_id, vendor_id, pickup_date, completed_on, created_by, created_time, last_modified_by, last_modified_time, created_by_usertype) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?::DATE, ?, ?, ?,  ?::DATE,  ?::DATE, ?, ?, ?, ?, ?,  ?::DATE, ?::TIMESTAMP, ?, ?, ?, ?, ?);
           basePath: cndApplication
           jsonMaps:
             - jsonPath: $.cndApplication.applicationId
@@ -123,7 +123,7 @@ serviceMaps:
             - jsonPath: $.cndApplication.depositCentreDetails
             - jsonPath: $.cndApplication.locality
             - jsonPath: $.cndApplication.applicantDetailId
-            - jsonPath: $.cndApplication.addressDetailId
+            - jsonPath: $.cndApplication.addressId
             - jsonPath: $.cndApplication.applicantMobileNumber
             - jsonPath: $.cndApplication.requestedPickupDate
             - jsonPath: $.cndApplication.applicationStatus
@@ -145,33 +145,6 @@ serviceMaps:
             - jsonPath: $.cndApplication.auditDetails.lastModifiedBy
             - jsonPath: $.cndApplication.auditDetails.lastModifiedTime
             - jsonPath: $.cndApplication.createdByUserType
-
-        - query: INSERT INTO public.ug_cnd_applicant_details(application_id, name_of_applicant, mobile_number, email_id, alternate_mobile_number, createdby, lastmodifiedby, createdtime, lastmodifiedtime) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
-          basePath: cndApplication.applicantDetail
-          jsonMaps:
-            - jsonPath: $.cndApplication.applicantDetail.applicationId
-            - jsonPath: $.cndApplication.applicantDetail.nameOfApplicant
-            - jsonPath: $.cndApplication.applicantDetail.mobileNumber
-            - jsonPath: $.cndApplication.applicantDetail.emailId
-            - jsonPath: $.cndApplication.applicantDetail.alternateMobileNumber
-            - jsonPath: $.cndApplication.auditDetails.createdBy
-            - jsonPath: $.cndApplication.auditDetails.lastModifiedBy
-            - jsonPath: $.cndApplication.auditDetails.createdTime
-            - jsonPath: $.cndApplication.auditDetails.lastModifiedTime
-
-        - query: INSERT INTO public.ug_cnd_address_details(application_id, house_number, address_line_1, address_line_2, landmark, floor_number, city, locality, pinCode, address_type) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
-          basePath: cndApplication.addressDetail
-          jsonMaps:
-            - jsonPath: $.cndApplication.addressDetail.applicationId
-            - jsonPath: $.cndApplication.addressDetail.houseNumber
-            - jsonPath: $.cndApplication.addressDetail.addressLine1
-            - jsonPath: $.cndApplication.addressDetail.addressLine2
-            - jsonPath: $.cndApplication.addressDetail.landmark
-            - jsonPath: $.cndApplication.addressDetail.floorNumber
-            - jsonPath: $.cndApplication.addressDetail.city
-            - jsonPath: $.cndApplication.addressDetail.locality
-            - jsonPath: $.cndApplication.addressDetail.pinCode
-            - jsonPath: $.cndApplication.addressDetail.addressType
 
         - query: INSERT INTO public.ug_cnd_waste_detail(waste_type_id, application_id, quantity, metrics, entered_by_user_type, waste_type, created_by, created_time, last_modified_by, last_modified_time) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
           basePath: cndApplication.wasteTypeDetails.*
@@ -218,7 +191,7 @@ serviceMaps:
             - jsonPath: $.cndApplication.auditDetails.lastModifiedBy
             - jsonPath: $.cndApplication.auditDetails.lastModifiedTime    
             
-        - query: INSERT INTO public.ug_cnd_application_details_audit SELECT * FROM public.ug_cnd_application_details WHERE application_id = ?;
+        - query: INSERT INTO public.ug_cnd_application_details_audit (application_id, tenant_id, application_number, application_type, vehicle_type, type_of_construction, deposit_centre_details, locality, applicant_detail_id, address_detail_id, applicant_mobile_number, requested_pickup_date, application_status, additional_details, house_area, construction_from_date, construction_to_date, property_type, total_waste_quantity, no_of_trips, vehicle_id, vendor_id, pickup_date, completed_on, created_by, created_time, last_modified_by, last_modified_time, created_by_usertype) SELECT application_id, tenant_id, application_number, application_type, vehicle_type, type_of_construction, deposit_centre_details, locality, applicant_detail_id, address_detail_id, applicant_mobile_number, requested_pickup_date, application_status, additional_details, house_area, construction_from_date, construction_to_date, property_type, total_waste_quantity, no_of_trips, vehicle_id, vendor_id, pickup_date, completed_on, created_by, created_time, last_modified_by, last_modified_time, created_by_usertype FROM public.ug_cnd_application_details WHERE application_id = ?;
           basePath: cndApplication
           jsonMaps:
             - jsonPath: $.cndApplication.applicationId
